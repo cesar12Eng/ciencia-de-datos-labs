@@ -13,7 +13,7 @@ def procesar(df):
     df["Edad"] = pd.to_numeric(df["Edad"], errors="coerce")
 
     if df["Edad"].isnull().all():
-        return "No hay datos válidos en la columna Edad."
+        return " No hay datos válidos en la columna Edad."
 
     promedio = df["Edad"].mean()
     maximo = df["Edad"].max()
@@ -58,10 +58,10 @@ with gr.Blocks() as demo:
     salida = gr.Textbox(label="Resultados")
 
     with gr.Row():
-        btn_calcular = gr.Button("Calcular estadísticas")
-        btn_agregar = gr.Button("Agregar fila")
-        btn_eliminar = gr.Button("Eliminar última fila")
-        btn_reset = gr.Button("Resetear tabla")
+        btn_calcular = gr.Button(" Calcular estadísticas")
+        btn_agregar = gr.Button(" Agregar fila")
+        btn_eliminar = gr.Button(" Eliminar última fila")
+        btn_reset = gr.Button(" Resetear tabla")
 
     btn_calcular.click(fn=procesar, inputs=tabla, outputs=salida)
 
